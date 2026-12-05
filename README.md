@@ -6,7 +6,8 @@ End-to-end B2B sales performance and profitability (P&L) analytics solution for 
 
 ## 🖼️ Executive Report Preview
 
-![Market Performance vs Target]<img width="661" height="242" alt="image" src="https://github.com/user-attachments/assets/a84e8166-8088-4320-8864-79a65489371c" />
+![Market Performance vs Target]<img width="560" height="687" alt="image" src="https://github.com/user-attachments/assets/acdaa7f7-abab-4707-a83f-a2f515a93928" />
+
 
 
 ---
