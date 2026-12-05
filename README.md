@@ -4,6 +4,14 @@ End-to-end B2B sales performance and profitability (P&L) analytics solution for 
 
 ---
 
+## 🖼️ Report Preview — Market Performance vs. Target (FY 2021)
+
+![Market Performance vs Target](market_performance_vs_target.png)
+
+*(Tip: If you upload the image inside a `screenshots/` folder, change the path above to `screenshots/market_performance_vs_target.png`.)*
+
+---
+
 ## 🧰 Tools & Technical Stack
 * **ETL & Data Cleaning:** Power Query (Data Profiling, explicit data types, `Reference` + *Connection Only* staging optimization)
 * **Data Modeling:** Power Pivot Snowflake Schema (`dim_market` → `dim_customer` → `fact_sales_monthly`, `dim_product`, and custom `dim_date`)
@@ -28,24 +36,8 @@ End-to-end B2B sales performance and profitability (P&L) analytics solution for 
 │
 ├── Source/
 │   └── sales_report.xlsx                # Complete Excel workbook (Power Query + Data Model + Reports)
+
+⚙️ Engineering & Modeling PipelineAutomated ETL (Power Query): Enforced strict data types to self-heal #DIV/0! errors on refresh, audited full-dataset cardinality (Distinct vs. Unique), and used Reference queries with Connection Only staging to prevent duplicate workbook bloat.Custom Fiscal Calendar (dim_date): Engineered a gap-free dim_date table shifting dates by +4 months (Date.AddMonths) to align with AtliQ's Sep–Aug fiscal year, paired with Fiscal Month Number and Sort by Column so months render chronologically (Sep–Aug) rather than alphabetically.Snowflake Data Model & DAX: Connected fact tables (fact_sales_monthly, 2021 targets) to dim_product, dim_date, and dim_market → dim_customer. Wrote explicit CALCULATE and zero-safe DIVIDE measures for year-over-year comparisons and target variance.Executive Formatting: Applied PivotTable-field-scoped Color Scales and Data Bars to accelerate time-to-action, standardized currency display to Millions (0.0,"M"), and configured landscape print scaling.💡 Key Business InsightsMarket Target Shortfall (-$54.9M / -8.4%): Despite scaling total Net Sales from $87.5M (2019) and $196.7M (2020) to $598.9M (2021), every market missed its 2021 target—led in absolute dollar gaps by USA (-$10.2M / -10.4%), India (-$9.6M / -5.6%), and Canada (-$5.1M / -12.6%), while Poland (-15.3%) showed the steepest relative miss.Revenue Concentration: Top B2B partners Amazon ($82.1M) and AtliQ Exclusive ($61.1M) anchor overall sales volume, making them priority accounts for structured rebate negotiations.Growth vs. Low-Base Outliers: Separating absolute revenue from 21 vs 20 % Data Bars prevented misinterpreting high-percentage/tiny-base outliers (such as Nova at +2664.9% growing from $0.0M to $0.4M) as primary growth drivers.Holiday Seasonality & Margin Stability: Monthly P&L tracking surfaced recurring Q1/Q2 holiday revenue peaks in November ($10.7M) and December ($11.4M) while maintaining steady ~41.4% Gross Margin.   📚 Data SourceCodebasics AtliQ Hardwares case study dataset — built for data analytics portfolio demonstration.
 │
+├── market_performance_vs_target.png     # Executive report preview
 └── README.md
-
-⚙️ Engineering & Modeling Pipeline
-Automated ETL (Power Query): Enforced strict data types to self-heal #DIV/0! errors on refresh, audited full-dataset cardinality (Distinct vs. Unique), and used Reference queries with Connection Only staging to prevent duplicate workbook bloat.
-
-Custom Fiscal Calendar (dim_date): Engineered a gap-free dim_date table shifting dates by +4 months (Date.AddMonths) to align with AtliQ's Sep–Aug fiscal year, paired with Fiscal Month Number and Sort by Column so months render chronologically (Sep–Aug) rather than alphabetically.
-
-Snowflake Data Model & DAX: Connected fact tables (fact_sales_monthly, 2021 targets) to dim_product, dim_date, and dim_market → dim_customer. Wrote explicit CALCULATE and zero-safe DIVIDE measures for year-over-year comparisons and target variance.
-
-Executive Formatting: Applied PivotTable-field-scoped Color Scales and Data Bars to accelerate time-to-action, standardized currency display to Millions (0.0,"M"), and configured landscape print scaling.
-
-💡 Key Business Insights
-Revenue Concentration: Top B2B partners Amazon ($82.1M) and AtliQ Exclusive ($61.1M) anchor overall sales volume, making them priority accounts for structured rebate negotiations.
-
-Growth vs. Low-Base Outliers: Separating absolute revenue from 21 vs 20 % Data Bars prevented misinterpreting high-percentage/tiny-base outliers (such as Nova at +2664.9% growing from $0.0M to $0.4M) as primary growth drivers.
-
-Holiday Seasonality & Margin Stability: Monthly P&L tracking surfaced recurring Q1/Q2 holiday revenue peaks in November ($10.7M) and December ($11.4M) while maintaining steady ~41.4% Gross Margin.
-
-📚 Data Source
-Codebasics AtliQ Hardwares case study dataset — built for data analytics portfolio demonstration.
